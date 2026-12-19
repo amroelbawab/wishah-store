@@ -1,16 +1,139 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وشاح — ملابس شتوية رجالية من غزة</title>
-<meta name="description" content="متجر وشاح: معاطف وجاكيتات وكنزات صوف رجالية، مقاسات من S إلى XXL، وأسعار بالشيكل، وتوصيل لكل مناطق قطاع غزة." />
-<meta name="theme-color" content="#17130f" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317130f'/%3E%3Cpath d='M18 20c0 14 3 24 14 24s14-10 14-24' stroke='%23f8f3ec' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='52' r='3' fill='%23f8f3ec'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="main.css?v=3" />
+<meta name="description" content="وشاح: معاطف وجاكيتات وكنزات صوف رجالية، مقاسات من S إلى XXL، أسعار بالشيكل، وتوصيل لكل مناطق قطاع غزة.">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315120e'/%3E%3Cpath d='M18 20c0 14 3 24 14 24s14-10 14-24' stroke='%23f6f1e8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="root"></div>
-<script src="main.js?v=3" defer></script>
+<div class="demo-strip">نموذج تجريبي · متجر وهمي للعرض فقط — لا تُنفَّذ طلبات حقيقية</div>
+
+<header class="head" id="head">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="وشاح">
+      <span class="brand-ar">وشاح</span>
+      <span class="brand-en">WISHAH</span>
+    </a>
+    <nav class="head-nav" aria-label="أقسام">
+      <a href="#looks">الإصدار</a>
+      <a href="#sizes">دليل المقاسات</a>
+      <a href="#atelier">الورشة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <button class="bag" id="bagBtn" aria-label="افتح الحقيبة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="bag-t">الحقيبة</span>
+      <span class="bag-n" id="bagN">٠</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <figure class="hero-media">
+      <img src="hero-NGSKCD6M.jpg" alt="معطف صوف داكن فوق كنزة ميرينو كريمية" fetchpriority="high">
+      <figcaption>معطف صوف طويل · كنزة ميرينو · بنطال صوف كلاسيك</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="kicker"><span class="k-rule"></span>إصدار ٠١ · شتاء ٢٦</p>
+      <h1>شتاء غزة<br><em>يستحقّ معطفًا.</em></h1>
+      <p class="lead">اثنتا عشرة قطعة فقط: معاطف صوف، جاكيتات مبطّنة، وكنزات ميرينو — تُختار لتدوم أكثر من موسم، بمقاسات من S إلى XXL، وأسعار بالشيكل.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#looks">تسوّق الإصدار</a>
+        <a class="btn ghost" href="#sizes">اعرف مقاسك</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>القطع</dt><dd>١٢</dd></div>
+        <div><dt>التوصيل</dt><dd>٢٤ ساعة</dd></div>
+        <div><dt>المقاسات</dt><dd>S — XXL</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-tr" id="tickerTr"></div>
+  </div>
+
+  <section class="looks" id="looks">
+    <div class="sec-head">
+      <h2>الإصدار</h2>
+      <p>كل قطعة مصوّرة كما تُلبس، مع مقاسها وثمنها. اختر مقاسك ثم أضفها إلى الحقيبة — الدفع عند الاستلام.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="أقسام الإصدار"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="sizes" id="sizes">
+    <div class="sec-head">
+      <h2>دليل المقاسات</h2>
+      <p>قِس صدرك تحت الإبطين، والمقاس المناسب هو الأقرب إلى القياس في الجدول. بين مقاسين؟ خُذ الأكبر للصوف.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المقاس</th><th>الصدر (سم)</th><th>الطول (سم)</th><th>يناسب</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>٩٢ — ٩٦</td><td>٦٨</td><td>نحيف</td></tr>
+          <tr><td>M</td><td>٩٧ — ١٠٢</td><td>٧٠</td><td>متوسط</td></tr>
+          <tr><td>L</td><td>١٠٣ — ١٠٨</td><td>٧٢</td><td>ممتلئ قليلًا</td></tr>
+          <tr><td>XL</td><td>١٠٩ — ١١٤</td><td>٧٤</td><td>ممتلئ</td></tr>
+          <tr><td>XXL</td><td>١١٥ — ١٢٢</td><td>٧٦</td><td>ممتلئ كثيرًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="atelier" id="atelier">
+    <figure><img src="about-JTDI2KKL.jpg" alt="ورشة الخياطة: ماكينة قديمة وأقمشة صوف مطويّة" loading="lazy"></figure>
+    <div>
+      <p class="kicker"><span class="k-rule"></span>الورشة</p>
+      <h2>نخيط على مقاس أهل البلد.</h2>
+      <p>ورشة صغيرة في غزة، تعمل مع خيّاطَين اثنين ومورّد أقمشة واحد. نأخذ قطعة أو قطعتين من كل موديل، ونعيد الطلب حسب المقاس بدل أن نكدّس المخزون. لذلك لا تجد عندنا خمسين لونًا، بل ما نضمن أن يبقى سنة أخرى على الأقل.</p>
+      <ul class="atelier-list">
+        <li><strong>صوف وأقمشة مختارة</strong> تُفحص يدويًا قبل القص</li>
+        <li><strong>تعديل المقاس مجانًا</strong> خلال أسبوع من الاستلام</li>
+        <li><strong>استبدال بلا أسئلة</strong> إذا لم يناسب المقاس</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span class="brand-ar">وشاح</span>
+      <p>ملابس شتوية رجالية، تُخاط وتُباع من غزة. متجر تجريبي للعرض ضمن معرض أعمال.</p>
+    </div>
+    <div class="foot-col">
+      <h3>الأقسام</h3>
+      <a href="#looks">الإصدار</a>
+      <a href="#sizes">دليل المقاسات</a>
+      <a href="#atelier">الورشة</a>
+    </div>
+    <div class="foot-col">
+      <h3>التوصيل والدفع</h3>
+      <p>توصيل لكل مناطق القطاع خلال ٢٤ ساعة، ومجانًا للطلبات فوق ٣٥٠ ₪.</p>
+      <p>الدفع عند الاستلام، أو تحويل عبر المحفظة.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© ٢٠٢٦ وشاح · نموذج تجريبي</span>
+    <span>غزة · فلسطين</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="الحقيبة" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>الحقيبة</h2>
+    <button class="x" id="closeDrawer" aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="app.js"></script>
 </body>
 </html>
