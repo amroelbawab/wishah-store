@@ -1,3 +1,3 @@
-# wishah store demo
+# وشاح — Wishah
 
-Arabic-first demo storefront built as a portfolio piece. Static site, GitHub Pages. No real orders.
+Arabic-first menswear store demo (portfolio). Static build, GitHub Pages.
